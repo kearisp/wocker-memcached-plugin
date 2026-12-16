@@ -2,10 +2,10 @@ import {
     Injectable,
     Inject,
     DockerService,
-    PLUGIN_DIR_KEY,
-    FileSystem
+    PLUGIN_DIR_KEY
 } from "@wocker/core";
-import {promptInput, promptConfirm} from "@wocker/utils";
+import {FileSystem} from "@wocker/helpers";
+import {promptInput, promptConfirm} from "@wocker/prompts";
 import CliTable from "cli-table3";
 import {Config} from "../makes/Config";
 import {Service, ServiceProps} from "../makes/Service";

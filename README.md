@@ -2,6 +2,20 @@
 
 ###### Docker workspace for web projects
 
+> ⚠️ **This plugin is deprecated.** It is replaced by the [db plugin](https://www.npmjs.com/package/@wocker/db-plugin) (provider `memcached`). It still works, but it gets no new features or fixes.
+>
+> To migrate your Memcached services:
+>
+> ```shell
+> ws plugin:install db
+> ws db:migrate --provider memcached
+> ws plugin:remove memcached
+> ```
+>
+> The migration copies only the configs: the containers stay as they are and are shared with the db plugin. After it, don't run `ws memcached:destroy` — it removes the container the migrated instance uses.
+>
+> If you don't need the db plugin, run `ws memcached:destroy <name>` for each Memcached service before `ws plugin:remove memcached`: removing the plugin leaves the containers in place.
+
 ## Installation
 
 **Note:** It is recommended to install Wocker globally to ensure accessibility from any directory in your terminal.
